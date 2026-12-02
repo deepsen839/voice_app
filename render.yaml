@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: voxai-realtime
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: VOXAI_ACCESS_TOKEN
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: DEEPGRAM_STT_MODEL
+        value: nova-3
+      - key: DEEPGRAM_TTS_MODEL
+        value: aura-2-thalia-en
+      - key: DEEPGRAM_LANGUAGE
+        value: en-US
+      - key: LOG_LEVEL
+        value: INFO
