@@ -142,13 +142,8 @@ def make_system_prompt(language_choice: str, custom_prompt: str) -> str:
 
 
 # Sidebar configuration
-st.sidebar.markdown("## 🎛️ VoxAI configuration")
-deepgram_key = st.sidebar.text_input(
-    "Deepgram API key", value=get_secret("DEEPGRAM_API_KEY"), type="password"
-)
-groq_key = st.sidebar.text_input(
-    "Groq API key", value=get_secret("GROQ_API_KEY"), type="password"
-)
+deepgram_key = st.secrets["DEEPGRAM_API_KEY"]
+openai_key = st.secrets["OPENAI_API_KEY"]
 language_choice = st.sidebar.selectbox(
     "Input language",
     ["Auto / code-switching", "English", "Hindi", "Bengali"],
