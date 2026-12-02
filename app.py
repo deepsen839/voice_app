@@ -143,7 +143,7 @@ def make_system_prompt(language_choice: str, custom_prompt: str) -> str:
 
 # Sidebar configuration
 deepgram_key = st.secrets["DEEPGRAM_API_KEY"]
-openai_key = st.secrets["OPENAI_API_KEY"]
+groq_key = st.secrets["GROQ_API_KEY"]
 language_choice = st.sidebar.selectbox(
     "Input language",
     ["Auto / code-switching", "English", "Hindi", "Bengali"],
